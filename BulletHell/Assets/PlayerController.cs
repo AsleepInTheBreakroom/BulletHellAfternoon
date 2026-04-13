@@ -9,6 +9,8 @@ public class PlayerController : MonoBehaviour
 
     public float speed = 5f;
 
+    public int health = 10;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -56,6 +58,24 @@ public class PlayerController : MonoBehaviour
         //Move the character.
         rb.MovePosition(rb.position + (direction * speed * Time.fixedDeltaTime));
     }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        //Subtract the damge the bullet does from the health.
+        health -= collision.GetComponent<Bullet>().damage;
+
+        //Destroy the bullet.
+        Destroy(collision.gameObject);
+    }
+    /*private void OnCollisionExit2D(Collision2D collision)
+    {
+
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+
+    }*/
 
     private void OnDrawGizmos()
     {
